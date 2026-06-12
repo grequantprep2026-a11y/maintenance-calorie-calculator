@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 type Gender = "male" | "female";
@@ -154,20 +155,20 @@ export default function CalorieCalc() {
     setForm((f) => ({ ...f, [key]: val }));
 
   return (
-    <div className="min-h-screen bg-white font-sans">
+    <div className="min-h-screen overflow-x-hidden bg-white font-sans">
 
 
       {/* ── HERO / CALCULATOR ── */}
-      <section className="max-w-6xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      <section className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:py-16">
         {/* Left: headline + form */}
         <div>
-          <h1 className="text-5xl font-bold text-gray-900 leading-tight mb-2">
+          <h1 className="mb-2 text-4xl font-bold leading-tight text-gray-900 sm:text-5xl">
             Maintenance Calorie Calculator
           </h1>
-          <h2 className="text-5xl font-bold text-green-500 leading-tight mb-4">
+          <h2 className="mb-4 text-4xl font-bold leading-tight text-green-500 sm:text-5xl">
             Estimate Your Daily Needs
           </h2>
-          <p className="text-gray-500 mb-8">
+          <p className="mb-8 text-sm leading-relaxed text-gray-500 sm:text-base">
             Calculate your maintenance calories using the Mifflin–St Jeor formula to support fat loss, muscle gain, or healthy weight maintenance.
           </p>
 
@@ -188,25 +189,25 @@ export default function CalorieCalc() {
             </p>
 
             {/* Age */}
-            <div className="flex items-center justify-between mb-4">
-              <label className="text-sm text-gray-600 w-28">Age</label>
-              <div className="flex items-center gap-2 flex-1">
+            <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <label className="w-full text-sm text-gray-600 sm:w-28">Age</label>
+              <div className="flex flex-1 items-center gap-2">
                 <input
                   type="number"
                   value={form.age}
                   min={10}
                   max={100}
                   onChange={(e) => set("age", Number(e.target.value))}
-                  className="border border-gray-200 rounded-lg px-3 py-2 text-sm w-24 text-right focus:outline-none focus:border-green-400"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-right focus:border-green-400 focus:outline-none sm:w-24"
                 />
                 <span className="text-xs text-gray-400">years</span>
               </div>
             </div>
 
             {/* Gender */}
-            <div className="flex items-center justify-between mb-4">
-              <label className="text-sm text-gray-600 w-28">Gender</label>
-              <div className="flex gap-2">
+            <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <label className="w-full text-sm text-gray-600 sm:w-28">Gender</label>
+              <div className="flex flex-wrap gap-2">
                 {(["male", "female"] as Gender[]).map((g) => (
                   <button
                     key={g}
@@ -224,44 +225,44 @@ export default function CalorieCalc() {
             </div>
 
             {/* Height */}
-            <div className="flex items-center justify-between mb-4">
-              <label className="text-sm text-gray-600 w-28">Height</label>
-              <div className="flex items-center gap-2 flex-1">
+            <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <label className="w-full text-sm text-gray-600 sm:w-28">Height</label>
+              <div className="flex flex-1 items-center gap-2">
                 <input
                   type="number"
                   value={form.height}
                   min={100}
                   max={250}
                   onChange={(e) => set("height", Number(e.target.value))}
-                  className="border border-gray-200 rounded-lg px-3 py-2 text-sm w-24 text-right focus:outline-none focus:border-green-400"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-right focus:border-green-400 focus:outline-none sm:w-24"
                 />
                 <span className="text-xs text-gray-400">cm</span>
               </div>
             </div>
 
             {/* Weight */}
-            <div className="flex items-center justify-between mb-4">
-              <label className="text-sm text-gray-600 w-28">Weight</label>
-              <div className="flex items-center gap-2 flex-1">
+            <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <label className="w-full text-sm text-gray-600 sm:w-28">Weight</label>
+              <div className="flex flex-1 items-center gap-2">
                 <input
                   type="number"
                   value={form.weight}
                   min={30}
                   max={300}
                   onChange={(e) => set("weight", Number(e.target.value))}
-                  className="border border-gray-200 rounded-lg px-3 py-2 text-sm w-24 text-right focus:outline-none focus:border-green-400"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-right focus:border-green-400 focus:outline-none sm:w-24"
                 />
                 <span className="text-xs text-gray-400">kg</span>
               </div>
             </div>
 
             {/* Activity */}
-            <div className="flex items-start justify-between mb-6 gap-4">
-              <label className="text-sm text-gray-600 w-28 pt-2">Activity Level</label>
+            <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+              <label className="w-full pt-2 text-sm text-gray-600 sm:w-28">Activity Level</label>
               <select
                 value={form.activity}
                 onChange={(e) => set("activity", e.target.value as ActivityLevel)}
-                className="flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-green-400 bg-white text-gray-700"
+                className="flex-1 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 focus:border-green-400 focus:outline-none"
               >
                 {(Object.keys(activityLabels) as ActivityLevel[]).map((k) => (
                   <option key={k} value={k}>
@@ -286,11 +287,14 @@ export default function CalorieCalc() {
         {/* Right: results */}
         <div>
           {!calculated ? (
-            <div className="rounded-2xl p-6 min-h-[360px] flex flex-col items-center justify-center text-center">
-              <img
-                src="main.png"
+            <div className="flex min-h-[320px] flex-col items-center justify-center rounded-2xl p-4 text-center sm:min-h-[360px] sm:p-6">
+              <Image
+                src="/main.png"
                 alt="Calorie calculator preview"
-                className="w-full max-w-[500px] h-[260px] sm:h-[360px] lg:h-[500px] rounded-2xl object-cover mb-4"
+                width={500}
+                height={500}
+                priority
+                className="mb-4 h-[240px] w-full max-w-[500px] rounded-2xl object-cover sm:h-[320px] lg:h-[500px]"
               />
             </div>
           ) : results ? (
@@ -307,7 +311,7 @@ export default function CalorieCalc() {
               <p className="text-gray-400 text-sm mb-6">calories per day</p>
 
               {/* 3-goal grid */}
-              <div className="grid grid-cols-3 gap-3 mb-6">
+              <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div className="text-center">
                   <p className="text-xs text-blue-500 font-semibold mb-1">Lose Weight</p>
                   <p className="text-2xl font-bold text-gray-800">
@@ -315,7 +319,7 @@ export default function CalorieCalc() {
                   </p>
                   <p className="text-xs text-gray-400">cal/day</p>
                 </div>
-                <div className="text-center border-x border-gray-100">
+                <div className="border-t border-gray-100 py-2 text-center sm:border-x sm:border-t-0 sm:py-0">
                   <p className="text-xs text-green-500 font-semibold mb-1">Maintain Weight</p>
                   <p className="text-2xl font-bold text-gray-800">
                     {results.maintain.toLocaleString()}
@@ -362,12 +366,12 @@ export default function CalorieCalc() {
       </section>
 
       {/* ── ARTICLES ── */}
-      <section className="max-w-6xl mx-auto px-6 pb-20">
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <div className="mb-10">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">
+          <h2 className="mb-2 text-2xl font-bold text-gray-900 sm:text-3xl">
             Everything you need to know about calories
           </h2>
-          <p className="text-gray-500 text-sm max-w-2xl">
+          <p className="max-w-2xl text-sm leading-relaxed text-gray-500">
             Science-backed guides to help you understand your calorie needs, make smarter food choices, and reach your health goals faster.
           </p>
         </div>
@@ -380,10 +384,13 @@ export default function CalorieCalc() {
                 className={`border border-gray-100 rounded-2xl overflow-hidden bg-white hover:shadow-md transition-shadow ${isLast ? "md:col-span-2" : ""}`}
               >
                 <div className="flex flex-col sm:flex-row gap-0">
-                  <img
+                  <Image
                     src={a.img}
                     alt={a.title}
-                    className={`w-full object-cover flex-shrink-0 ${isLast ? "sm:w-64 max-h-56 sm:max-h-64" : "sm:w-36 max-h-48 sm:max-h-none"}`}
+                    unoptimized
+                    width={400}
+                    height={240}
+                    className={`w-full flex-shrink-0 object-cover ${isLast ? "max-h-56 sm:w-64 sm:max-h-64" : "max-h-48 sm:w-36 sm:max-h-none"}`}
                   />
                   <div className="p-6 flex flex-col justify-center">
                     <span className="text-xs font-bold text-green-500 mb-2 block">{a.num}</span>
@@ -414,7 +421,7 @@ export default function CalorieCalc() {
  
 
       {/* ── FOOTER ── */}
-      <footer className="px-6 py-5 flex flex-col gap-3 text-center text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between sm:text-left">
+      <footer className="flex flex-col gap-3 px-4 py-5 text-center text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:text-left">
         <div className="flex items-center justify-center gap-1 sm:justify-start">
           <span className="text-green-500">🔥</span> CalorieCalc
         </div>
